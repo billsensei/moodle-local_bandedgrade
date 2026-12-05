@@ -39,28 +39,39 @@ span.local_bandedgrade-custom {
     border-radius: 0.25rem;
 }
 
+/* stylelint-disable declaration-no-important */
+/*
+ * The cells of the grader report and the Results reports are !important because display tools such as the Page Options
+ * block force the background and text colour of every table cell (with !important) in their colour themes.
+ */
+
 /*
  * The grader report. Boost sets the background of its cells with ".path-grade-report-grader .gradeparent tr .cell",
  * which is more specific than the rules above, so the colour has to be repeated with a selector that is more specific.
  */
 .path-grade-report-grader .gradeparent .cell.local_bandedgrade-red {
-    background-color: #f8c9cd;
+    background-color: #f8c9cd !important;
+    color: #212529 !important;
 }
 
 .path-grade-report-grader .gradeparent .cell.local_bandedgrade-yellow {
-    background-color: #ffe69c;
+    background-color: #ffe69c !important;
+    color: #212529 !important;
 }
 
 .path-grade-report-grader .gradeparent .cell.local_bandedgrade-lightblue {
-    background-color: #9fd8ee;
+    background-color: #9fd8ee !important;
+    color: #212529 !important;
 }
 
 .path-grade-report-grader .gradeparent .cell.local_bandedgrade-blue {
-    background-color: #9ec5fe;
+    background-color: #9ec5fe !important;
+    color: #212529 !important;
 }
 
 .path-grade-report-grader .gradeparent .cell.local_bandedgrade-green {
-    background-color: #b6e3c6;
+    background-color: #b6e3c6 !important;
+    color: #212529 !important;
 }
 
 /*
@@ -68,24 +79,31 @@ span.local_bandedgrade-custom {
  * ".table > :not(caption) > * > *", which is more specific than the first rules, so repeat the colours here.
  */
 .path-mod-quiz table.generaltable td.local_bandedgrade-red {
-    background-color: #f8c9cd;
+    background-color: #f8c9cd !important;
+    color: #212529 !important;
 }
 
 .path-mod-quiz table.generaltable td.local_bandedgrade-yellow {
-    background-color: #ffe69c;
+    background-color: #ffe69c !important;
+    color: #212529 !important;
 }
 
 .path-mod-quiz table.generaltable td.local_bandedgrade-lightblue {
-    background-color: #9fd8ee;
+    background-color: #9fd8ee !important;
+    color: #212529 !important;
 }
 
 .path-mod-quiz table.generaltable td.local_bandedgrade-blue {
-    background-color: #9ec5fe;
+    background-color: #9ec5fe !important;
+    color: #212529 !important;
 }
 
 .path-mod-quiz table.generaltable td.local_bandedgrade-green {
-    background-color: #b6e3c6;
+    background-color: #b6e3c6 !important;
+    color: #212529 !important;
 }
+
+/* stylelint-enable declaration-no-important */
 
 /* "Changed by hand" badge: white on dark teal (7.5:1), whatever the theme's info colour is. */
 .local_bandedgrade-byhand {

@@ -121,11 +121,15 @@ class colour {
     /**
      * The inline style that colours a cell with a band colour.
      *
+     * Both declarations are !important: an inline style with !important beats a stylesheet rule with !important,
+     * which is how display tools such as the Page Options block recolour table cells in their colour themes.
+     * Without it the band colours would disappear, and the text colour chosen for the band would be lost too.
+     *
      * @param string $background "#rrggbb".
      * @return string CSS declarations.
      */
     public static function style(string $background): string {
-        return 'background-color: ' . $background . '; color: ' . self::text_colour($background) . ';';
+        return 'background-color: ' . $background . ' !important; color: ' . self::text_colour($background) . ' !important;';
     }
 
     /**

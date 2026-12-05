@@ -3,8 +3,9 @@
 All notable changes to `local_bandedgrade`, newest first. Add an entry here with every new version. `CHANGES.md` holds only the latest version.
 See also the [releases on GitHub](https://github.com/billsensei/moodle-local_bandedgrade/releases).
 
-## Unreleased
+## 0.10.4, 2026-12-06
 
+- Fix. The band colours in the grader report and in the quiz's Grades and Responses reports are no longer lost when a display tool such as the Page Options (Accessibility) block turns on a colour theme (Cream, Blue, High contrast, Dark). Those themes force the colour of every table cell with `!important`, which beat the plugin's colours. The cell colours (the teacher's band colours and the percentage colours) and the text colour chosen for them are now `!important` too, so the cell keeps its colour and readable dark or white text. Tested with all four themes and with text size 150%. Text size already worked.
 - Release. The Moodle Marketplace keeps only the first 128 characters of the release notes, so v0.10.3 showed a cut-off sentence. `moodle-release.yml` now sends the one line of `CHANGES.md` that starts with `Marketplace summary: ` (at most 128 characters) and stops with an error if it is missing or too long. Add that line with every version.
 
 ## 0.10.3, 2026-11-03

@@ -177,9 +177,9 @@ final class report_test extends \advanced_testcase {
 
         $colours = $this->attempt_colours($quiz);
         $this->assertSame('local_bandedgrade-custom', $colours[(int)$low->id][0]);
-        $this->assertStringContainsString('background-color: #ff0000;', $colours[(int)$low->id][1]);
+        $this->assertStringContainsString('background-color: #ff0000 !important;', $colours[(int)$low->id][1]);
         $this->assertSame(25.0, $colours[(int)$low->id][2]);
-        $this->assertStringContainsString('background-color: #00ff00;', $colours[(int)$full->id][1]);
+        $this->assertStringContainsString('background-color: #00ff00 !important;', $colours[(int)$full->id][1]);
         $this->assertArrayNotHasKey((int)$middle->id, $colours, 'A band without a colour is not coloured.');
     }
 

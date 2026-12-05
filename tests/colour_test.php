@@ -128,7 +128,7 @@ final class colour_test extends \advanced_testcase {
     public function test_cell_with_band_colours(): void {
         $cell = colour::cell($this->config(), 4.0, 4);
         $this->assertSame('local_bandedgrade-custom', $cell[0]);
-        $this->assertSame('background-color: #00ff00; color: #212529;', $cell[1]);
+        $this->assertSame('background-color: #00ff00 !important; color: #212529 !important;', $cell[1]);
         $this->assertSame(100.0, $cell[2]);
         $this->assertNull(colour::cell($this->config(), 3.0, 4), 'No colour for that band: leave the cell alone.');
     }
