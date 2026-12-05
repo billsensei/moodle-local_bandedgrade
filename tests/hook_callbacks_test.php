@@ -251,10 +251,18 @@ final class hook_callbacks_test extends \advanced_testcase {
 
         $colours = $this->results_colours($quiz);
         $this->assertSame(
-            ['local_bandedgrade-custom', '25% of the questions correct', 'background-color: #ff0000 !important; color: #212529 !important;'],
+            [
+                'local_bandedgrade-custom',
+                '25% of the questions correct',
+                'background-color: #ff0000 !important; color: #212529 !important;',
+            ],
             $colours[$low->id]
         );
-        $this->assertSame('background-color: #0b3d91 !important; color: #ffffff !important;', $colours[$high->id][2], 'White text on a dark colour.');
+        $this->assertSame(
+            'background-color: #0b3d91 !important; color: #ffffff !important;',
+            $colours[$high->id][2],
+            'White text on a dark colour.'
+        );
     }
 
     public function test_results_reports_colour_each_attempt(): void {
