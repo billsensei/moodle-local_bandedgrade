@@ -6,6 +6,7 @@ See also the [releases on GitHub](https://github.com/billsensei/moodle-local_ban
 ## Unreleased
 
 - CI. The test matrix is now 8 jobs: each Moodle branch (5.0 to 5.3) on its lowest PHP with MariaDB and on PHP 8.4 with PostgreSQL, using the lowest database version the branch supports. PHP 8.4 was not tested before. No change to the plugin itself.
+- Tests. The tests no longer call two functions that Moodle 5.2 deprecated (`duplicate_module`, `course_delete_module`).
 
 ## 0.10.4, 2026-12-06
 

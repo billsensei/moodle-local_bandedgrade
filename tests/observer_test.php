@@ -173,7 +173,12 @@ final class observer_test extends \advanced_testcase {
         $this->attempt($quiz, $student, $this->frogs(1, 2));
         $itemid = quiz_config::get($quiz->id)->gradeitemid;
 
-        course_delete_module($quiz->cmid);
+        // Moodle 5.2 deprecated course_delete_module(); 5.0 and 5.1 do not have the method that replaces it.
+        if (method_exists(\core_courseformat\local\cmactions::class, 'delete')) {
+            \core_courseformat\formatactions::cm($this->course->id)->delete($quiz->cmid);
+        } else {
+            course_delete_module($quiz->cmid);
+        }
 
         $this->assertFalse($DB->record_exists('grade_items', ['id' => $itemid]));
         foreach (['local_bandedgrade_quiz', 'local_bandedgrade_attempt', 'local_bandedgrade_written'] as $table) {

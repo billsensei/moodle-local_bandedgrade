@@ -274,13 +274,28 @@ final class backup_restore_test extends \advanced_testcase {
         $this->assertEquals($config->scaleid, $item->scaleid);
     }
 
+    /**
+     * Duplicate an activity of the course, as the course page does.
+     *
+     * Moodle 5.2 deprecated duplicate_module(); 5.0 and 5.1 do not have the method that replaces it.
+     *
+     * @param int $cmid The course module id.
+     * @return object The new course module (cm_info).
+     */
+    private function duplicate(int $cmid): object {
+        if (method_exists(\core_courseformat\local\cmactions::class, 'duplicate')) {
+            return \core_courseformat\formatactions::cm($this->course->id)->duplicate($cmid);
+        }
+        return duplicate_module($this->course, get_fast_modinfo($this->course)->get_cm($cmid));
+    }
+
     public function test_duplicate_quiz_gets_its_own_column(): void {
         $quiz = $this->make_frog_quiz(2);
         $this->enable($quiz, [0 => 0, 1 => 1, 2 => 2]);
         $student = $this->getDataGenerator()->create_and_enrol($this->course);
         $this->attempt($quiz, $student, $this->frogs(2, 2));
 
-        $newcm = duplicate_module($this->course, get_fast_modinfo($this->course)->get_cm($quiz->cmid));
+        $newcm = $this->duplicate($quiz->cmid);
 
         $copy = (object)['id' => $newcm->instance, 'course' => $this->course->id, 'name' => $newcm->name,
             'cmid' => $newcm->id];
@@ -459,8 +474,8 @@ final class backup_restore_test extends \advanced_testcase {
         $quiz = $this->make_frog_quiz(1);
         $forum = $this->getDataGenerator()->create_module('forum', ['course' => $this->course->id]);
 
-        duplicate_module($this->course, get_fast_modinfo($this->course)->get_cm($quiz->cmid));
-        duplicate_module($this->course, get_fast_modinfo($this->course)->get_cm($forum->cmid));
+        $this->duplicate($quiz->cmid);
+        $this->duplicate($forum->cmid);
 
         $this->assertSame(0, $DB->count_records('local_bandedgrade_quiz'));
         $this->assertCount(0, $this->score_items($this->course->id));
