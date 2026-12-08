@@ -3,6 +3,10 @@
 All notable changes to `local_bandedgrade`, newest first. Add an entry here with every new version. `CHANGES.md` holds only the latest version.
 See also the [releases on GitHub](https://github.com/billsensei/moodle-local_bandedgrade/releases).
 
+## Unreleased
+
+- CI. The test matrix is now 8 jobs: each Moodle branch (5.0 to 5.3) on its lowest PHP with MariaDB and on PHP 8.4 with PostgreSQL, using the lowest database version the branch supports. PHP 8.4 was not tested before. No change to the plugin itself.
+
 ## 0.10.4, 2026-12-06
 
 - Fix. The band colours in the grader report and in the quiz's Grades and Responses reports are no longer lost when a display tool such as the Page Options (Accessibility) block turns on a colour theme (Cream, Blue, High contrast, Dark). Those themes force the colour of every table cell with `!important`, which beat the plugin's colours. The cell colours (the teacher's band colours and the percentage colours) and the text colour chosen for them are now `!important` too, so the cell keeps its colour and readable dark or white text. Tested with all four themes and with text size 150%. Text size already worked.

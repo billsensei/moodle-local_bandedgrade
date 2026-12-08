@@ -1,5 +1,6 @@
-# CI for local_bandedgrade: Moodle 5.0, 5.1 and 5.2 (PHP 8.2 and 8.3; 5.2 on 8.3 only), with PostgreSQL and MariaDB.
-# Based on moodle-plugin-ci's gha.dist.yml (4.5.11), as in mod_peerreview. Locally: moodle-plugin-ci <check> <plugin dir>.
+# CI for local_bandedgrade: Moodle 5.0 to 5.3. Each branch runs its lowest PHP with MariaDB and its highest PHP (8.4)
+# with PostgreSQL, on the lowest database version the branch supports (admin/environment.xml and .github/workflows/push.yml
+# of each branch). Based on moodle-plugin-ci's gha.dist.yml (4.5.11). Locally: moodle-plugin-ci <check> <plugin dir>.
 name: Moodle Plugin CI
 
 on: [push, pull_request]
@@ -13,7 +14,7 @@ jobs:
 
     services:
       postgres:
-        image: ${{ matrix.database == 'pgsql' && 'postgres:17' || '' }}
+        image: ${{ matrix.database == 'pgsql' && matrix.db-image || '' }}
         env:
           POSTGRES_USER: 'postgres'
           POSTGRES_HOST_AUTH_METHOD: 'trust'
@@ -22,7 +23,7 @@ jobs:
         options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 3
 
       mariadb:
-        image: ${{ matrix.database == 'mariadb' && 'mariadb:11' || '' }}
+        image: ${{ matrix.database == 'mariadb' && matrix.db-image || '' }}
         env:
           MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: '1'
           MYSQL_CHARACTER_SET_SERVER: "utf8mb4"
@@ -34,16 +35,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.2', '8.3']
-        moodle-branch: ['MOODLE_500_STABLE', 'MOODLE_501_STABLE', 'MOODLE_502_STABLE', 'MOODLE_503_STABLE']
-        database: [pgsql, mariadb]
-        exclude:
-          # Moodle 5.2 cannot be installed on PHP 8.2: its composer.lock requires PHP 8.3 or later
-          # (checked in CI, "maennchen/zipstream-php 3.2 requires php ^8.3").
-          - php: '8.2'
-            moodle-branch: 'MOODLE_502_STABLE'
-          - php: '8.2'
-            moodle-branch: 'MOODLE_503_STABLE'
+        include:
+          - {moodle-branch: MOODLE_500_STABLE, php: '8.2', database: mariadb, db-image: 'mariadb:10.11'}
+          - {moodle-branch: MOODLE_500_STABLE, php: '8.4', database: pgsql, db-image: 'postgres:14'}
+          - {moodle-branch: MOODLE_501_STABLE, php: '8.2', database: mariadb, db-image: 'mariadb:10.11'}
+          - {moodle-branch: MOODLE_501_STABLE, php: '8.4', database: pgsql, db-image: 'postgres:15'}
+          - {moodle-branch: MOODLE_502_STABLE, php: '8.3', database: mariadb, db-image: 'mariadb:10.11'}
+          - {moodle-branch: MOODLE_502_STABLE, php: '8.4', database: pgsql, db-image: 'postgres:16'}
+          - {moodle-branch: MOODLE_503_STABLE, php: '8.3', database: mariadb, db-image: 'mariadb:11.4'}
+          - {moodle-branch: MOODLE_503_STABLE, php: '8.4', database: pgsql, db-image: 'postgres:17'}
 
     steps:
       - name: Check out repository code
@@ -131,7 +131,7 @@ jobs:
         if: ${{ failure() && steps.behat.outcome == 'failure' }}
         uses: actions/upload-artifact@v7
         with:
-          name: Behat Faildump (${{ join(matrix.*, ', ') }})
+          name: Behat Faildump (${{ matrix.moodle-branch }}, PHP ${{ matrix.php }}, ${{ matrix.database }})
           path: ${{ github.workspace }}/moodledata/behat_dump
           retention-days: 7
           if-no-files-found: ignore
